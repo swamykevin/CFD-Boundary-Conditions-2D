@@ -1,0 +1,6 @@
+*.asv
+*.mat
+*.fig
+*.mlx
+results/
+html/

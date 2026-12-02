@@ -1,0 +1,23 @@
+%% Compare both cavity wall formulations with Ghia et al. (1982)
+
+projectRoot = fileparts(mfilename('fullpath'));
+addpath(fullfile(projectRoot,'src'),fullfile(projectRoot,'validation'));
+
+options = struct();
+cavityGhostCell = solve_driven_cavity('ghost-cell',options);
+cavitySourceTerm = solve_driven_cavity('source-term',options);
+cavityComparison = compare_cavity_results(cavityGhostCell,cavitySourceTerm);
+cavityComparisonFigures = plot_cavity_comparison( ...
+    cavityGhostCell,cavitySourceTerm,cavityComparison);
+
+fprintf('\nGhia et al. (1982) centerline comparison at Re = 1000\n');
+fprintf('                                      u rel. L2    v rel. L2\n');
+fprintf('Formulation 1 (ghost cell)          %10.3e   %10.3e\n', ...
+    cavityComparison.ghostCell.uRelativeL2, ...
+    cavityComparison.ghostCell.vRelativeL2);
+fprintf('Formulation 2 (source term)         %10.3e   %10.3e\n', ...
+    cavityComparison.sourceTerm.uRelativeL2, ...
+    cavityComparison.sourceTerm.vRelativeL2);
+fprintf('Difference between formulations    %10.3e   %10.3e\n', ...
+    cavityComparison.formulationDifference.uRelativeL2, ...
+    cavityComparison.formulationDifference.vRelativeL2);
